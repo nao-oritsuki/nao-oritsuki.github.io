@@ -330,6 +330,15 @@ p { margin: 0; }
   .works { grid-template-columns: 1fr; }
   .work.featured { grid-column: auto; }
 }
+/* WORKS Ⅰ：左に大きい枠を2つ縦に、右に3作を縦に。6作目からは下の段に3列 */
+@media (min-width: 901px) {
+  .works[data-works="hill"] .work.featured { grid-column: 1 / span 2; grid-row: span 3; }
+  .works[data-works="hill"] .work:nth-child(1) { grid-row: 1 / span 3; }
+  .works[data-works="hill"] .work:nth-child(2) { grid-row: 4 / span 3; }
+  .works[data-works="hill"] .work:nth-child(3) { grid-column: 3; grid-row: 1 / span 2; }
+  .works[data-works="hill"] .work:nth-child(4) { grid-column: 3; grid-row: 3 / span 2; }
+  .works[data-works="hill"] .work:nth-child(5) { grid-column: 3; grid-row: 5 / span 2; }
+}
 .work { display: grid; gap: 14px; align-content: start; min-width: 0; }
 .work a.frame {
   display: block;
@@ -786,7 +795,7 @@ img { max-width: 100%; }
       <div class="room-intro">
         <p>レトロで奇抜、サイケでハレンチなジャズロック。毒と色気と狂気を少々。</p>
         <p class="tags">レトロ ・ ジャズロック ・ 妖しげなムード</p>
-        <p class="cast"><span>俳優・座長　雨宮 櫂</span><span>ボーカル・俳優　ユラ</span></p>
+        <p class="cast"><span>俳優・座長　雨宮 櫂</span><span>ボーカル・俳優　ユラ</span><span>俳優　兵頭賢吾</span></p>
         <a class="visit" href="https://www.youtube.com/@ugetsuza" target="_blank" rel="noopener">YouTubeチャンネルへ ↗</a>
       </div>
     </div>
@@ -811,6 +820,15 @@ img { max-width: 100%; }
           <p class="ro">YURAH</p>
           <p class="role">ボーカル・俳優</p>
           <p class="bio">2026年、シングル「沈むカラダ」でソロアーティストとしてデビュー。「雨月座」では役者としても活躍する。</p>
+          </div>
+        </article>
+        <article class="person">
+          <img class="portrait" src="cast/hyodo.jpg" alt="兵頭賢吾" loading="lazy">
+          <div class="person-text">
+          <h3>兵頭賢吾</h3>
+          <p class="ro">KENGO HYODO</p>
+          <p class="role">俳優</p>
+          <p class="bio">雨宮の誘いで俳優としての活動も行なっているが、フリーランスのプロカメラマンでもある。趣味はスイーツと神社巡り。</p>
           </div>
         </article>
       </div>
@@ -875,13 +893,16 @@ const CHANNELS = {
 };
 const WORKS = {
   hill: [
-    { title: "君のいた季節", kind: "Music Film／Vocals 居月ナオ", id: "sJhZYXoRfPY" },
-    { title: "渦 “Vortex”", kind: "Music Film／Cast 雨宮 櫂", id: "GZAYExHV5mA", award: "AIgekijo2026 一般公募部門 上映作品" },
+    /* 大きい枠：1つ目が新曲、2つ目が超定番（big: true） */
     { title: "雨音のロンド", kind: "Music Film／Vocals 東雲こと子", id: "0vO6J-d-Em0", isNew: true },
+    { title: "君のいた季節", kind: "Music Film／Vocals 居月ナオ", id: "sJhZYXoRfPY", big: true },
+    /* 大きい枠の右に縦に3作：定番 */
+    { title: "渦 “Vortex”", kind: "Music Film／Cast 雨宮 櫂", id: "GZAYExHV5mA", award: "AIgekijo2026 一般公募部門 上映作品" },
     { title: "それは日常", kind: "Music Film／Vocals 東雲こと子", id: "gwuHcTnGX6M", award: "AIクリエイティブ感謝祭2026　AI動画賞" },
     { title: "そして少年は空を目指す", kind: "ピアノと映像作品", id: "bj8Eq_-_9Zg" },
-    { title: "夜の栞", kind: "眠る前のピアノ組曲", id: "JDDEdSshiSE" },
+    /* 下の段 */
     { title: "君に還る世界", kind: "Music Film／Vocals 東雲こと子", id: "I4e4gj2rz0c" },
+    { title: "夜の栞", kind: "眠る前のピアノ組曲", id: "JDDEdSshiSE" },
     { title: "序曲「風追い人」", kind: "Music Film", id: "If4RkfLUmaw" },
   ],
   archive: [
@@ -913,7 +934,7 @@ const WORKS = {
 
 function workEl(room, w, i) {
   const el = document.createElement("article");
-  el.className = "work" + (i === 0 && room !== "archive" ? " featured" : "") + (w.short ? " short" : "");
+  el.className = "work" + ((i === 0 && room !== "archive") || w.big ? " featured" : "") + (w.short ? " short" : "");
   const style = room === "archive" ? "hill" : room;
   /* 公開前の作品はチャンネルへ案内する */
   const href = w.id && !w.soon ? (w.short ? `https://www.youtube.com/shorts/${w.id}` : `https://www.youtube.com/watch?v=${w.id}`) : CHANNELS[style];
@@ -992,7 +1013,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a");
   if (!a) return;
   const room = a.closest("section, [id^='room-']");
-  if (a.matches(".work a.frame")) track("work_click", { work_title: a.closest(".work").querySelector(".label .t").textContent, section: room ? room.id.replace("room-", "") : "" });
+  if (a.matches(".work a.frame")) track("work_click", { work_title: a.closest(".work").querySelector(".label .t").firstChild.textContent, section: room ? room.id.replace("room-", "") : "" });
   else if (a.matches(".poster")) track("poster_click", { section: a.getAttribute("href").replace("#room-", "") });
 });
 

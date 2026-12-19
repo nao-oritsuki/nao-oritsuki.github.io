@@ -593,6 +593,13 @@ p { margin: 0; }
   .topnav ul { font-size: 11px; letter-spacing: 0.08em; }
   .works-group { gap: 7px; }
 }
+.visits { display: flex; flex-wrap: wrap; gap: 12px; }
+.news-list a { color: inherit; text-underline-offset: 4px; }
+/* 幅の狭いスマホで、メニュー5項目を収める */
+@media (max-width: 360px) {
+  .topnav ul { gap: 9px; letter-spacing: 0.02em; }
+  .works-group { gap: 4px; }
+}
 body { padding-top: var(--bar-h); }
 #entrance, #news, #works, .room, #exit { scroll-margin-top: var(--bar-h); }
 
@@ -648,6 +655,7 @@ img { max-width: 100%; }
       <li><a href="#entrance" data-key="home" aria-current="location">HOME</a></li>
       <li><a href="#news" data-key="news">NEWS</a></li>
       <li class="works-group"><a href="#works" data-key="works">WORKS</a><a class="num" href="#room-hill" data-key="hill" aria-label="WORKS Ⅰ お地球見の丘より。">Ⅰ</a><a class="num" href="#room-jazz" data-key="jazz" aria-label="WORKS Ⅱ NEBULA CLAWS QUARTET">Ⅱ</a><a class="num" href="#room-ugetsu" data-key="ugetsu" aria-label="WORKS Ⅲ 雨月座">Ⅲ</a></li>
+      <li><a href="zankyo/ugetsuza/">FEATURE</a></li>
       <li><a href="#exit" data-key="profile">PROFILE</a></li>
     </ul>
   </div>
@@ -672,6 +680,7 @@ img { max-width: 100%; }
       <h2 id="t-news">NEWS ／ お知らせ</h2>
       <ol class="news-list">
         <!-- 新しいお知らせは、この下のいちばん上に1行足す -->
+        <li><time datetime="2026-12-19">2026.12.19</time><span>音楽誌「残響」に<a href="zankyo/ugetsuza/">雨月座の特集</a>が掲載されました。三人のインタビューと全曲ガイドが読めます。</span></li>
         <li><time datetime="2026-12-18">2026.12.18</time><span>雨月座「恐怖診療所【報告第11号】」をサイトに掲載しました。</span></li>
         <li><time datetime="2026-12-13">2026.12.13</time><span>お地球見の丘より。「雨音のロンド」と雨月座「しぶきの虜」をサイトに掲載しました。</span></li>
         <li><time datetime="2026-11-29">2026.11.29</time><span>お地球見の丘より。「序曲『風追い人』」をサイトに掲載しました。</span></li>
@@ -797,7 +806,7 @@ img { max-width: 100%; }
         <p>レトロで奇抜、サイケでハレンチなジャズロック。毒と色気と狂気を少々。</p>
         <p class="tags">レトロ ・ ジャズロック ・ 妖しげなムード</p>
         <p class="cast"><span>俳優・座長　雨宮 櫂</span><span>ボーカル・俳優　ユラ</span><span>俳優　兵頭賢吾</span></p>
-        <a class="visit" href="https://www.youtube.com/@ugetsuza" target="_blank" rel="noopener">YouTubeチャンネルへ ↗</a>
+        <div class="visits"><a class="visit" href="https://www.youtube.com/@ugetsuza" target="_blank" rel="noopener">YouTubeチャンネルへ ↗</a><a class="visit" href="zankyo/ugetsuza/">音楽誌『残響』特集ページへ</a></div>
       </div>
     </div>
     <div class="works two-big" data-works="ugetsu"></div>
